@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北航新生的一天：你能守住几道防线？</title>
+  <style>
+:root{--ink:#17233a;--sub:#566176;--line:#dde1e8;--paper:#f7f7f5;--blue:#1d4e9e;--safe:#2c6e4f;--warn:#96600a;--danger:#a93a2c;
+--serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STZhongsong",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+.app-shell{max-width:720px;margin:0 auto;padding:0 20px 40px}
+h1,h2,h3,.brand-title,.result-persona,.codex-title,.result-score-big,.hotline-num,.scene-question{font-family:var(--serif);font-weight:700}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
+.brand-title{font-size:17px}.top-actions{display:flex;gap:20px}
+.nav-pill{background:none;border:0;font-size:13px;color:var(--sub)}.nav-pill:hover{color:var(--blue)}
+.screen{display:none}.screen.active{display:block}
+.hero-card{border-radius:4px;padding:64px 36px 36px;margin-bottom:48px;background:linear-gradient(180deg,#24477f 0%,#6f93bf 48%,#e9d3bd 80%,#f6e6cf 100%)}
+.hero-title{font-size:clamp(34px,8vw,58px);line-height:1.3;color:#fff;letter-spacing:.04em;margin-bottom:18px}
+.hero-desc{color:#fff;max-width:30em;margin-bottom:96px;text-shadow:0 1px 8px #1b335c66}
+.name-input-wrap{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:22px}
+.name-input-wrap input{flex:1;min-width:180px;background:none;border:0;border-bottom:1px solid var(--ink);padding:6px 0;font-size:16px;color:var(--ink)}
+.name-input-wrap input::placeholder{color:#6b5f55}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--ink);border-radius:2px;padding:11px 24px;font-size:15px;background:none;color:var(--ink)}
+.btn-primary,.btn-solid-blue{background:var(--ink);color:#fff}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{margin-bottom:48px}.card>h2,.card>h3{font-size:22px;margin-bottom:14px}
+.timeline-preview{border-top:1px solid var(--ink)}
+.tl-chip{display:grid;grid-template-columns:64px 10px 1fr;gap:14px;border-bottom:1px solid var(--line)}
+.tl-chip i{background:var(--sky)}
+.tl-time{font-family:var(--serif);font-size:18px;padding:16px 0}.tl-text{padding:16px 0}
+.tl-text small{display:block;color:var(--sub);font-size:12.5px}
+.hud-panel{margin-bottom:14px}
+.hud-top,.hud-stats{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.progress-track{height:3px;background:var(--line);margin-top:10px}.progress-fill{height:100%;background:var(--ink);transition:width .4s}
+.scenario-header{padding:72px 28px 22px;border-radius:4px;color:var(--fg,var(--ink));background:var(--sky);margin-bottom:24px}
+.scene-meta{font-size:13px}.scene-title{font-size:clamp(23px,5vw,30px);line-height:1.45}
+[data-t="0"]{--sky:linear-gradient(#b9cfe4,#f6dfc4)}
+[data-t="1"]{--sky:linear-gradient(#8fbbe6,#d8eaf7)}
+[data-t="2"]{--sky:linear-gradient(#5b9bdc,#bfe0f5)}
+[data-t="3"]{--sky:linear-gradient(#9db9d6,#f1cf8e)}
+[data-t="4"]{--sky:linear-gradient(#2e3566,#8a5a7c);--fg:#fff}
+[data-t="5"]{--sky:linear-gradient(#0d1430,#253459);--fg:#fff}
+.scene-story{font-size:16px;line-height:2;margin-bottom:30px}
+.scene-question{font-size:17px;margin-bottom:8px}
+.options-list{border-top:1px solid var(--ink)}
+.option-btn{width:100%;display:flex;gap:16px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 10px;font-size:15px;line-height:1.7;color:var(--ink)}
+.option-btn:hover:not(:disabled){background:#fff}.option-btn:disabled{cursor:default;color:var(--sub)}
+.option-letter{font-family:var(--serif);font-size:17px}
+.selected-safe{--c:var(--safe)}.selected-warn{--c:var(--warn)}.selected-danger{--c:var(--danger)}
+.option-btn[class*=selected-]{background:#fff;color:var(--ink);box-shadow:inset 4px 0 var(--c)}
+.feedback-panel{display:none;margin-top:28px;padding:24px;background:#fff;border-top:3px solid var(--c)}
+.feedback-panel.show{display:block}.safe{--c:var(--safe)}.warn{--c:var(--warn)}.danger{--c:var(--danger)}
+.fb-header{margin-bottom:12px}.fb-badge{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--c);display:block}
+.fb-score-delta,.unlock-hint{font-size:12.5px;color:var(--sub)}
+.law-box{margin:18px 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}.law-title{font-weight:700}
+.fb-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.result-hero{text-align:center;padding:48px 24px;border-radius:4px;color:#fff;background:linear-gradient(#0d1430,#2e3f6e);margin-bottom:48px}
+.result-persona{font-size:30px}.result-score-big{font-size:80px;line-height:1.3}.result-score-big>span:last-child{font-size:16px}
+.result-rank-tag{font-size:13px}.result-summary{max-width:30em;margin:18px auto 0;text-align:left}
+.matrix-grid{border-top:1px solid var(--ink)}
+.matrix-item,.codex-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.matrix-item{padding:12px 0;border-bottom:1px solid var(--line)}.matrix-sub{font-size:12px;color:var(--sub)}
+.status-chip{font-size:13px;white-space:nowrap;color:var(--sub)}
+.status-safe{color:var(--safe)}.status-warn{color:var(--warn)}.status-danger{color:var(--danger)}
+.poster-box{text-align:center}.poster-box .cta-row{justify-content:center}
+.poster-tip{font-size:13px;color:var(--sub)}
+.poster-preview-img{display:block;width:100%;max-width:380px;margin:18px auto;box-shadow:0 10px 30px #17233a22}
+.codex-header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.codex-card{padding:22px 0;border-top:1px solid var(--line)}.codex-card.locked{opacity:.55}
+.codex-title{font-size:18px}.codex-body{font-size:14.5px;margin-top:8px}
+.codex-law-tag{font-size:13px;color:var(--sub);margin-top:8px}
+.hotline-banner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:24px;padding:24px;background:var(--ink);color:#fff}
+.hotline-num{font-size:40px;line-height:1.3}
+.footer-note{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:600px){.hero-card{padding:44px 20px 26px}.scenario-header{padding:52px 18px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.app-shell{border-top:4px solid #b51f24}
+.btn-primary{background:#b51f24;border-color:#b51f24}
+.screen.active{animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes wobble{30%{transform:rotate(-.8deg)}65%{transform:rotate(.8deg)}}
+@keyframes pop{50%{transform:scale(1.018)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.8) rotate(-8deg)}}
+@keyframes drift{50%{background-position:0 100%}}
+.option-btn{transition:transform .15s,background .15s}.option-btn:hover:not(:disabled){transform:translateX(6px)}
+.option-btn.selected-danger{animation:shake .5s}.option-btn.selected-warn{animation:wobble .6s}.option-btn.selected-safe{animation:pop .5s}
+.fb-badge{animation:stamp .35s;transform-origin:left}
+.scenario-header,.hero-card{background-size:100% 180%;animation:drift 12s ease-in-out infinite}
+.progress-track{display:none}
+#lights{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+#lights i{height:8px;background:var(--line);transition:background .4s}
+#lights .safe{background:var(--safe)}#lights .warn{background:#d99a1c}#lights .danger{background:#c0392b}
+.result-hero{background:linear-gradient(150deg,hsl(var(--h),70%,19%),hsl(var(--h),68%,36%))}
+.meter{position:relative;height:10px;margin:22px auto 0;max-width:360px;background:linear-gradient(90deg,#d63a2f,#e8a020,#d8c62a,#2e9e5b)}
+.meter i{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;background:#fff;left:0;transition:left 1.2s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Header -->
+    <header class="top-bar">
+      <div class="brand">
+        
+        <div>
+          <div class="brand-title">北航新生的一天</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="nav-pill" id="btnNavHome" type="button">封面</button>
+        <button class="nav-pill" id="btnNavCodex" type="button">图鉴 (<span id="codexCountBadge">0</span>/6)</button>
+      </div>
+    </header>
+
+    <!-- 1. Cover Screen -->
+    <section id="screen-cover" class="screen active">
+      <div class="hero-card">
+        
+        <div class="hero-content">
+          
+          <h1 class="hero-title">北航新生的一天：<br /><span>你能守住几道防线？</span></h1>
+          <p class="hero-desc">
+            从清晨在沙河/学院路食堂门口扫码领航模，到深夜在宿舍面临室友的“海外高薪内推”诱惑——你将在 24 小时内遭遇 6 次看似平常却暗藏风险的校园抉择。注意：<strong>很多陷阱并不是非黑即白</strong>，请谨慎判断！
+          </p>
+
+          <div class="name-input-wrap">
+            <label for="playerNameInput">你的名字或昵称</label>
+            <input id="playerNameInput" type="text" maxlength="14" placeholder="会印在成绩卡上" />
+          </div>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" id="btnStartGame" type="button">开始这一天</button>
+            <button class="btn btn-secondary" id="btnCoverCodex" type="button">先看知识图鉴</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card"><h2>这一天会遇到什么</h2><div class="timeline-preview"><div class="tl-chip"><span class="tl-time">08:15</span><i style="--sky:#e9d3bd"></i><span class="tl-text">扫码领航模<small>网络与数据安全</small></span></div><div class="tl-chip"><span class="tl-time">10:20</span><i style="--sky:#9cc3e8"></i><span class="tl-text">课题组资料与 AI<small>科技与人工智能安全</small></span></div><div class="tl-chip"><span class="tl-time">12:40</span><i style="--sky:#5b9bdc"></i><span class="tl-text">高薪“地图采集”兼职<small>军事安全与反间谍</small></span></div><div class="tl-chip"><span class="tl-time">15:30</span><i style="--sky:#e8bd76"></i><span class="tl-text">期刊编辑约稿<small>科技安全与保密</small></span></div><div class="tl-chip"><span class="tl-time">20:10</span><i style="--sky:#6d4d77"></i><span class="tl-text">群里的“内部消息”<small>政治与社会安全</small></span></div><div class="tl-chip"><span class="tl-time">22:45</span><i style="--sky:#16213f"></i><span class="tl-text">室友的压缩包<small>12339 举报渠道</small></span></div></div></div></section>
+
+    <!-- 2. Gameplay Screen -->
+    <section id="screen-game" class="screen">
+      <div class="hud-panel">
+        <div class="hud-top">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="time-pill" id="hudTime">08:15 早上</span>
+            <span class="domain-pill" id="hudDomain">网络与数据安全</span>
+          </div>
+          <div class="hud-stats">
+            <span>关卡 <strong id="hudStep">1</strong> / 6</span>
+            <span>当前防线分 <strong id="hudScore">0</strong></span>
+          </div>
+        </div>
+        <div id="lights"></div><div class="progress-track">
+          <div class="progress-fill" id="hudProgress"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="scenario-header">
+          
+          <div>
+            <div class="scene-meta" id="sceneLocation">沙河校区 · 食堂门口</div>
+            <h2 class="scene-title" id="sceneTitle">标题加载中...</h2>
+          </div>
+        </div>
+
+        <div class="scene-story" id="sceneStory"></div>
+
+        <div class="scene-question">面对这一情况，你的选择是：</div>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-panel" id="feedbackPanel">
+          <div class="fb-header">
+            <span class="fb-badge" id="fbBadge">防线稳固</span>
+            <span class="fb-score-delta" id="fbDelta">+20 防线分</span>
+          </div>
+          <p class="fb-consequence" id="fbConsequence"></p>
+          <div class="law-box">
+            <div class="law-title">国家安全与法律知识点</div>
+            <div class="law-text" id="fbLaw"></div>
+          </div>
+          <div class="fb-footer">
+            <span class="unlock-hint" id="fbUnlockHint">已解锁本关《知识图鉴》卡片</span>
+            <button class="btn btn-solid-blue" id="btnNextLevel" type="button">进入下一时段</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ending Screen -->
+    <section id="screen-ending" class="screen">
+      <div class="result-hero">
+        <div class="result-rank-tag" id="endingRankTag">安全画像分析完成</div>
+        <h2 class="result-persona" id="endingPersona">空天守望者 · 王牌卫士</h2>
+        <div class="result-score-big"><span id="endingScore" style="font-size:inherit;color:inherit;">100</span> <span>/ 100 分</span></div>
+        <div style="font-size: 14px; font-weight: 700; color: #bae6fd;">
+          成功守住 <span id="endingDefendedCount">6</span> / 6 道国家安全防线
+        </div>
+        <div class="meter"><i id="meterPin"></i></div><p class="result-summary" id="endingSummary"></p>
+      </div>
+
+      <div class="card">
+        <h3>六大防线战果复盘</h3>
+        <div class="matrix-grid" id="endingMatrix"></div>
+      </div>
+
+      <div class="card poster-box">
+        <h3>你的专属北航安全成绩卡</h3>
+        <p class="poster-tip">已自动为你生成高清成绩海报（纯本地绘制，不上传任何隐私数据），可保存分享到朋友圈或课程报告！</p>
+        <canvas id="scoreCanvas" width="760" height="1140" style="display:none;"></canvas>
+        <img id="posterImg" class="poster-preview-img" alt="北航新生国家安全防线成绩卡" />
+        <div class="cta-row" style="justify-content: center;">
+          <button class="btn btn-solid-blue" id="btnDownloadPoster" type="button">保存成绩卡 (PNG)</button>
+          <button class="btn btn-outline" id="btnEndingCodex" type="button">查看知识图鉴</button>
+          <button class="btn btn-outline" id="btnReplay" type="button">再挑战一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Knowledge Codex Screen -->
+    <section id="screen-codex" class="screen">
+      <div class="card">
+        <div class="codex-header">
+          <div>
+            <h2>北航新生国家安全知识图鉴</h2>
+            <p style="font-size: 13px; color: var(--text-sub); margin-top: 2px;">
+              通关各时段情景自动点亮图鉴；也可开启“研习模式”直接查阅全部 6 大领域防坑指南。
+            </p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-outline" id="btnToggleStudyMode" type="button" style="padding: 8px 14px; font-size: 13px;">展开全部图鉴</button>
+            <button class="btn btn-solid-blue" id="btnCodexBack" type="button" style="padding: 8px 14px; font-size: 13px;">返回</button>
+          </div>
+        </div>
+
+        <div class="codex-grid" id="codexGrid"></div>
+
+        <div class="hotline-banner">
+          <div>
+            <div style="font-size: 14px; font-weight: 800;">发现危害国家安全线索或可疑套取信息行为？</div>
+            <div style="font-size: 12.5px; color: #dbeafe; margin-top: 3px;">
+              可立即向辅导员、学校保卫处报告，或通过国家安全机关官方渠道举报（严格保密并依法保护举报人）。
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 11px; color: #bae6fd;">国家安全机关举报受理电话</div>
+            <div class="hotline-num">12339</div>
+            <div style="font-size: 11.5px; color: #e0f2fe;">官网：www.12339.gov.cn</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">北京航空航天大学国家安全教育课程实践作品</footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const SCENARIOS = [
+        {
+          id: "morning",
+          time: "08:15 早上",
+          location: "沙河/学院路校区 · 食堂门口",
+          domain: "网络与数据安全",
+          shortDomain: "网络与数据",
+          icon: "",
+          title: "扫码领限量航模，先填“学院+导师”",
+          story:
+            "早八下课路过食堂门口，一个小摊位摆着精致的国产大飞机金属挂件和定制充电宝，海报写着“高校科研福利社迎新礼”。扫码进入问卷，系统不仅要求授权微信头像手机号，还要求填写<strong>“真实姓名、学号、学院、具体研究方向、意向导师姓名”</strong>。前面已有几名新生填完领走了礼物。",
+          options: [
+            {
+              label: "全都如实填报，反正大家都填了，早填早领限量航模",
+              level: "danger",
+              points: 0,
+              consequence:
+                "你提交了完整的学籍与科研关联信息。看似只是一份“调研问卷”，但“高校+具体院系+导师+真实手机/微信号”正是境外钓鱼攻击与定向社工库最青睐的精准画像拼图，后续你和导师邮箱都可能收到伪装成“学术会议/教务通知”的木马邮件。",
+              law:
+                "<strong>《中华人民共和国数据安全法》《个人信息保护法》</strong>确立了个人信息收集的“合法、正当、必要”原则（最小必要原则）。涉及高校院系、导师及科研方向的数据汇聚后具有较高敏感性，切勿因小礼品出让个人与科研关联信息。"
+            },
+            {
+              label: "学院和导师填真实的，但手机号和学号随便编一串数字糊弄过去",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【灰色陷阱预警】你自以为隐藏了联系方式，但微信扫码授权或设备指纹已关联你的社交账号，同时真实的“学院—导师—专业方向”依然被采集进库。对手并不需要你的学号，只要摸清北航特定课题组的新生构成就能实施精准渗透。",
+              law:
+                "<strong>“部分脱敏”不等于安全！</strong>在大数据关联分析下，碎片化的真实校园与导师信息仍可被交叉验证。遇到超范围采集学术归属信息的校园地推，应整份拒绝填报。"
+            },
+            {
+              label: "先看问卷页面，发现要求填导师和学号等超范围信息，果断退出不领礼品",
+              level: "safe",
+              points: 20,
+              consequence:
+                "干得漂亮！你守住了入校第一天的数字防线。没有为了一枚航模挂件暴露个人学籍与导师关联信息，并提醒同行的室友注意核实摊位是否经过校团委或保卫部门正规审批。",
+              law:
+                "依据<strong>《网络安全法》《个人信息保护法》</strong>，任何组织和个人不得非法收集、买卖他人个人信息。面对未经学校官方背书的“科研调研”“福利扫码”，坚持“非必要不填报、敏感关联坚决拒”。"
+            },
+            {
+              label: "借旁边同学的截图去冒领，自己不扫码也不填表",
+              level: "warn",
+              points: 10,
+              consequence:
+                "你本人虽然没填表，但既没有提醒同学风险，还默认了违规摊位继续收集其他北航新生的敏感数据。校园安全防线需要大家共同筑牢。",
+              law:
+                "根据<strong>《国家安全法》</strong>，维护国家安全是公民的共同义务。在校内发现可疑的无资质信息采集点，应主动向校园保卫部门或团委核实反映。"
+            }
+          ],
+          codexTitle: "校园地推与数据拼图防线",
+          codexSummary:
+            "“学校+专业+导师+联系方式”一旦被批量采集汇总，就会形成高价值的高校科研人员关系图谱，极易成为境外定向钓鱼邮件（APT）和社交工程渗透的突破口。",
+          codexLaw: "《数据安全法》《个人信息保护法》最小必要原则；《网络安全法》第41条。"
+        },
+        {
+          id: "forenoon",
+          time: "10:20 上午",
+          location: "新主楼 · 科创实验室自习区",
+          domain: "人工智能、科技安全",
+          shortDomain: "AI与科技安全",
+          icon: "",
+          title: "组会救火：把课题组内部文档喂给公网 AI？",
+          story:
+            "你刚加入大创/“冯如杯”科创团队。上午学长发来一份 60 页英文 PDF，文件首页醒目标注<strong>“课题组内部研讨稿，仅供组内参考，严禁外传”</strong>，里面包含新型飞行器气动测试对比参数和未公开控制算法思路。中午 12 点半就要开组会，你时间很紧，想用一款热门公网大模型 AI 一键翻译并总结。",
+          options: [
+            {
+              label: "直接把整份 PDF 拖进公网免费 AI 网页端，让它 10 秒生成中文核心摘要",
+              level: "danger",
+              points: 0,
+              consequence:
+                "警报拉响！许多公网消费级大模型默认将用户输入内容用于日志审计、云端留存甚至后续模型训练。一旦内部科研参数与未发表技术路线进入境外或第三方云端服务器，就意味着科技成果与数据控制权实质性失守。",
+              law:
+                "<strong>《生成式人工智能服务管理暂行办法》《保守国家秘密法》</strong>明确要求不得利用生成式 AI 从事危害国家安全、泄露国家秘密或商业/科研秘密的活动。严禁将涉密或内部未公开科研资料上传至公网大模型。"
+            },
+            {
+              label: "手动删掉首页“内部稿”水印和课题组名称，再把核心参数表截图喂给 AI",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【灰色陷阱预警】这是实验室最常见的“掩耳盗铃式脱敏”！真正有科技安全价值的是<strong>气动构型、实验曲线、参数指标与算法逻辑本身</strong>，而非页眉上的实验室名字。删掉水印反而让你放松了警惕，照样导致核心技术信息出境或外泄。",
+              law:
+                "<strong>《科技进步法》《数据安全法》</strong>强调加强关键核心技术与科研数据保护。技术数据的敏感性取决于内容实质，简单遮盖单位名称不能消除泄密风险。"
+            },
+            {
+              label: "先向学长/导师确认文件属性；绝不传公网 AI，改用本地离线工具或人工精读关键章节",
+              level: "safe",
+              points: 20,
+              consequence:
+                "非常专业！你先厘清了资料的内部边界，果断放弃“图省事”的公网上传，利用校内合规计算环境/本地离线阅读方式梳理了关键思路。导师在组会上不仅认可你的汇报，还表扬了你的科研保密意识。",
+              law:
+                "<strong>“涉密不上网，上网不涉密；内部不喂公网 AI”</strong>是空天科研人的铁律。使用 AI 辅助科研时，必须严格区分公开文献与内部/涉密数据，优先采用经过合规审查的本地化或校内专属算力工具。"
+            },
+            {
+              label: "只把其中的英文“研究背景”段落复制去公网翻译，参数表自己啃",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【灰色擦边】虽然保住了最核心的参数表，但标注“严禁外传”的内部研讨稿，其研究背景和问题定义同样可能隐含课题组的最新立项方向。在未向导师核实范围前，仍不宜拆分上传公网平台。",
+              law:
+                "依据高校科研管理规范与<strong>《保守国家秘密法》</strong>相关精神，未明确标注为“公开”的课题组内部资料，应先确认可公开边界，切忌自行拆分上传互联网平台。"
+            }
+          ],
+          codexTitle: "科研工作中的人工智能使用红线",
+          codexSummary:
+            "公网大模型不是“私人记事本”。上传内部论文初稿、实验数据、项目申报书、代码仓库，都会造成不可逆的数据留存与技术泄露风险；删水印不等于真脱敏。",
+          codexLaw: "《生成式人工智能服务管理暂行办法》《保守国家秘密法》《科技进步法》。"
+        },
+        {
+          id: "noon",
+          time: "12:40 中午",
+          location: "学生宿舍 · 校园兼职群",
+          domain: "军事安全、反间谍",
+          shortDomain: "军事与反间谍",
+          icon: "",
+          title: "日结 400 元的“地图街景补充采集”兼职",
+          story:
+            "午饭后刷“大学生高薪兼职群”，一条招聘格外诱人：“某导航生态公司招募外业采集员，<strong>日结 400 元、报销打车费</strong>！只需周末骑车前往几个指定郊区点位，在马路对面拍高清建筑外景并记录门前车辆出入规律，对方特意强调<strong>‘只做地图采集，不用进院内，完全合法’</strong>。”你查了下位置，其中一个点位毗邻某军工科研院所及机场设施。",
+          options: [
+            {
+              label: "日结 400 太香了！站在公共马路上拍又不翻墙，肯定算正常兼职",
+              level: "danger",
+              points: 0,
+              consequence:
+                "大错特错！境外间谍情报机关常打着“地图测绘”“城市街景”“环保监测”旗号发布高薪兼职，专门物色对地形熟悉、有理工背景的大学生，对军事管理区、军工单位外围实施观测拍摄。即使站在公共道路上，针对性拍摄涉军涉密目标与规律同样违法！",
+              law:
+                "<strong>《中华人民共和国反间谍法》《军事设施保护法》</strong>严禁非法对军事禁区、军事管理区及重要涉密单位进行摄影、摄像、勘察、测量和描述。任何以“地图采集”为名刺探军事/军工情报的行为均涉嫌危害国家安全。"
+            },
+            {
+              label: "先接单试试，但到现场只拍旁边商业街和公交站，交几张远景糊弄拿钱",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【高危灰色陷阱】“先给高薪甜头、再步步加码”正是境外策反的经典套路！一旦你收了对方的首笔转账，对方就掌握了你的收款账户和实名信息，随后会以“照片不合格、退还双倍违约金、向学校举报你”为由胁迫你越拍越近，最终滑向深渊。",
+              law:
+                "<strong>《反间谍法》</strong>提醒公民警惕“温水煮青蛙”式拉拢策反。切勿抱有“占小便宜、敷衍交差”的侥幸心理，一旦发现任务指向军事或科研敏感区，必须立即止损并报告。"
+            },
+            {
+              label: "自己不去，但把兼职链接转给缺零花钱的同学，叮嘱他“别拍太近就行”",
+              level: "danger",
+              points: 0,
+              consequence:
+                "危险升级！你明知点位敏感却把同学推向风险边缘，不仅可能害同学触犯法律红线，自己也可能因协助扩散可疑任务线索而承担相应责任。",
+              law:
+                "<strong>《国家安全法》</strong>规定公民负有维护国家安全的义务。遇到疑似境外背景的非法测绘拍摄招募，绝不能“甩手转给他人”，而应及时阻断传播。"
+            },
+            {
+              label: "果断拒绝，立即对群聊记录、对方账号和指定坐标截图留证，向保卫处或 12339 举报",
+              level: "safe",
+              points: 20,
+              consequence:
+                "火眼金睛！你一眼识破了伪装成“地图外业”的涉军观察套路，没有被日结高薪迷惑，并第一时间固定证据线索上报，保护了自己和全校同学免遭策反渗透。",
+              law:
+                "根据<strong>《反间谍法》</strong>，公民发现间谍行为或可疑刺探线索应及时向国家安全机关举报。对在反间谍工作中作出贡献的个人，国家依法予以保护和奖励。"
+            }
+          ],
+          codexTitle: "警惕“高薪外业/地图采集”反间谍陷阱",
+          codexSummary:
+            "近年多起真实案例显示，境外间谍常在高校兼职群以“地图标注、气象观测、交通调研、港口拍照”等名义招募学生，实则窃取军工院所、军港机场周边情报。",
+          codexLaw: "《反间谍法》第4条、第14条；《军事设施保护法》相关禁止性规定。"
+        },
+        {
+          id: "afternoon",
+          time: "15:30 下午",
+          location: "航空馆旁长椅 · 手机私信",
+          domain: "科技安全、保密",
+          shortDomain: "科技与保密",
+          icon: "✉️",
+          title: "“期刊编辑”开价 3000 元约稿要航发/无人机资料",
+          story:
+            "你曾在社交平台发过一篇“北航航模队日常”的图文。下午突然收到一位自称《亚太航空观察》（某境外中文科技媒体）的“特约编辑”私信：夸你空天嗅觉敏锐，开价<strong>一篇 3000 元、可先付 1000 元定金</strong>，想约你写一篇关于“北航某重点实验室近期无人机飞控测试进展与核心设备配置”的深度观察。",
+          options: [
+            {
+              label: "先收下 1000 元定金！但我只写知网公开论文里的常识，绝对不提实验室未公开数据",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【经典灰色陷阱！】很多人觉得“拿钱只发公开资料不算泄密”。但实操中，境外约稿人先用 1000 元定金与你建立金钱绑定关系，等你交出第一篇“公开版”后，他会立刻翻脸：“这太水了，必须补充实验室设备型号和近期试飞进度，否则退一赔三并向你学院通报兼职违规！”——这就是精准围猎的套路。",
+              law:
+                "<strong>《保守国家秘密法》《国家安全法》</strong>警示：境外背景人员常以“学术约稿、咨询访谈、专家评审”为幌子实施科技情报搜集。即使是整理公开信息，若受境外机构资助并定向指向我重点军工高校科研布局，也存在极高的利益绑定与受胁迫风险。"
+            },
+            {
+              label: "只是聊聊行业动态嘛，把平时听师兄抱怨的“某型设备瓶颈和大概进度”写进去凑字数",
+              level: "danger",
+              points: 0,
+              consequence:
+                "防线彻底失守！看似“茶余饭后听来的吐槽”，实则是外方求之不得的科研一线真实进度与薄弱环节情报。很多重大失泄密并非整份红头文件流出，而是由内部人员零散透露的“非密细节”拼凑而成。",
+              law:
+                "<strong>《保守国家秘密法》</strong>严禁在私人交往、网络交流和投稿中涉及国家秘密及敏感科技工作秘密。高校重点实验室的研究瓶颈、在研进度与设备清单均属于高度敏感科技信息。"
+            },
+            {
+              label: "礼貌谢绝实验室题材，但热情地把真正在该课题组做核心研发的师兄微信推给对方",
+              level: "danger",
+              points: 0,
+              consequence:
+                "你无意中充当了可疑人员的“校内跳板”！对方拿你的名义接近核心科研人员，能迅速降低师兄的戒心，让渗透效率成倍提高。",
+              law:
+                "严禁向来历不明的校外或境外人员提供校内科研人员通讯录、课题组人员构成及精准联系方式。"
+            },
+            {
+              label: "零收款、零供稿！直接拒绝涉及校内实验室的约稿请求，并留存截图向辅导员或学院保密老师报备",
+              level: "safe",
+              points: 20,
+              consequence:
+                "满分处置！北航作为空天特色鲜明的高等学府，师生一直是境外科技情报机构重点盯防的对象。你守住了“不贪高额稿酬、不谈科研家底、不引荐身边人”的三重底线。",
+              law:
+                "依据<strong>《国家安全法》《保守国家秘密法》</strong>，面对境外或身份不明媒体/智库的高价定向约稿，应坚持“不轻信、不收钱、不提供、快报告”原则。"
+            }
+          ],
+          codexTitle: "高校学术约稿与“只发公开资料”迷局",
+          codexSummary:
+            "“高价约稿+先付定金+先聊公开内容”是学术渗透的典型三部曲。一旦收钱成习惯或被对方抓住把柄，对方就会索要实验室设备参数、在研进度与内部资料。",
+          codexLaw: "《保守国家秘密法》《国家安全法》；科技安全与科研保密纪律。"
+        },
+        {
+          id: "evening",
+          time: "20:10 晚上",
+          location: "教学楼自习室 · 社交群聊",
+          domain: "政治安全、社会安全",
+          shortDomain: "政治与社会安全",
+          icon: "",
+          title: "群里疯传“内部突发事件”，转不转发？",
+          story:
+            "晚自习刚结束，一个跨校老乡群突然炸锅。有人发来几张模糊的微信截图和一个境外匿名短链接，配文耸人听闻：<strong>“紧急内部消息！某航空重点高校刚刚发生严重政治风波与科研全面封锁，马上全网删帖，速转给身边同学看！”</strong> 群里已经有人开始恐慌刷屏并艾特你问是不是真的。",
+          options: [
+            {
+              label: "宁可信其有，立刻截图转发到北航新生大群和朋友圈，提醒大家“快看一眼”",
+              level: "danger",
+              points: 0,
+              consequence:
+                "防线失守！未经核实就大面积转发来路不明的涉政、涉校谣言，不仅在校园内制造不必要的恐慌情绪，客观上还配合了境外敌对势力或别有用心账号的舆论炒作节奏。",
+              law:
+                "<strong>《网络安全法》《治安管理处罚法》</strong>明确规定，任何个人和组织不得利用网络编造、传播虚假信息扰乱经济秩序和社会秩序。政治安全是国家安全的根本，高校青年必须筑牢意识形态与网络谣言防线。"
+            },
+            {
+              label: "不发朋友圈，只私聊转给宿舍群，顺便附一句“不知真假，大家吃个瓜自己判断”",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【灰色陷阱预警】“我只是转发吃瓜、没说一定是真的”并不能免除传播责任！群聊和私信转发正是谣言裂变式扩散的主要通道，一句“不知真假”往往越传越像真的。",
+              law:
+                "依据<strong>《网络信息内容生态治理规定》</strong>及有关司法解释，明知或应知信息来源可疑仍进行二次传播并造成不良影响的，同样可能承担法律或校纪责任。"
+            },
+            {
+              label: "保持冷静：不点击可疑境外链接、不传播未证实截图，通过学校官网与权威官媒核实，并提醒群友理性甄别",
+              level: "safe",
+              points: 20,
+              consequence:
+                "头脑清醒！你既防止了手机因点击不明短链接而中招钓鱼，又用“让子弹飞一会儿”的理性态度稳住了身边同学，还顺手在平台举报了该造谣账号。",
+              law:
+                "<strong>《国家安全法》</strong>强调维护政权安全、制度安全、意识形态安全与社会稳定。面对涉政、涉校耸人听闻的“内部小道消息”，坚持“三不原则”：不轻信、不点击、不转发，以官方权威发布为准。"
+            },
+            {
+              label: "在群里连续追问“为什么官网还没辟谣？是不是被压下去了？”，引发激烈刷屏对线",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【灰色隐患】情绪化带节奏会把本无根据的谣言推上讨论热度，替造谣者完成了“制造焦虑与对立”的目标。",
+              law:
+                "维护网络空间清朗与校园社会安全，需要理性求证而非情绪放大；发现恶意造谣线索可向网信部门、平台或学校相关部门举报。"
+            }
+          ],
+          codexTitle: "网络谣言甄别与政治安全防线",
+          codexSummary:
+            "带有“马上删”“内部流出”“某重点高校突发”等煽动性字眼并附带境外短链接的消息，往往兼具谣言煽动与钓鱼木马双重风险。“不知真假只转发”也是帮凶。",
+          codexLaw: "《国家安全法》第15条、第25条；《网络安全法》《治安管理处罚法》。"
+        },
+        {
+          id: "bedtime",
+          time: "22:45 睡前",
+          location: "学生公寓 · 熄灯前",
+          domain: "12339 举报渠道",
+          shortDomain: "12339 协同防线",
+          icon: "",
+          title: "室友正准备把讲座资料发给“海外投资人”",
+          story:
+            "准备洗漱睡觉时，室友小航神秘兮兮地凑过来炫耀：他在领英/邮箱认识了一位“海外航空创投总监”，对方说非常看好北航学子，只要小航把<strong>“校内航空科研讲座未公开 PPT、军工相关专业课程大纲及部分导师联系方式”</strong>打包发过去，就帮他内推高薪海外远程实习。小航已经建好了压缩包，正准备点发送。",
+          options: [
+            {
+              label: "这是室友自己的实习机会，多一事不如少一事，只要我自己不参与就行",
+              level: "danger",
+              points: 0,
+              consequence:
+                "最后一道防线失守！室友一旦按下发送键，不仅校内敏感科研信息与师长隐私外流，小航本人也将面临严重的违法违纪后果。面对身边的失泄密苗头选择沉默，是国家安全共同体意识的缺失。",
+              law:
+                "<strong>《国家安全法》第11条、第77条</strong>明确规定：中华人民共和国公民、一切国家机关和武装力量、各政党和各人民团体、企事业组织和其他社会组织，都有维护国家安全的责任和义务。"
+            },
+            {
+              label: "随口劝他一句“别发带红头的，删几页再发”，看他不听就算了，免得伤和气",
+              level: "warn",
+              points: 10,
+              consequence:
+                "【灰色软弱】“好心提醒但放任实施”无法阻断泄密！未公开的课程体系、研究方向及导师联系方式整合打包后，恰恰是境外机构最需要的高校科研情报，不能靠“删几页”解决。",
+              law:
+                "面对明确存在套取校内科研信息嫌疑的行为，必须坚决制止并引导其走正规报告与核查渠道。"
+            },
+            {
+              label: "偷偷拍下小航电脑屏幕，直接发到校园匿名墙曝光他“为了实习卖情报”",
+              level: "danger",
+              points: 0,
+              consequence:
+                "好心办坏事！在匿名墙公开曝光不仅可能侵犯隐私、引发网络暴力，还会打草惊蛇甚至让屏幕里的敏感文件二次曝光在公网上。",
+              law:
+                "涉国家安全及可疑渗透线索应通过<strong>保密、正规的官方渠道</strong>处置，严禁在社交平台擅自传播涉事文件截图。"
+            },
+            {
+              label: "立即坚决制止发送！用国家安全法规帮他拆解“海外高薪内推”套路，并陪同保存证据向辅导员、保卫处或拨打 12339 举报",
+              level: "safe",
+              points: 20,
+              consequence:
+                "完美收官！小航听完你的分析后背直冒冷汗，当场删除了发送队列并保留了对方邮件与聊天截图，第二天一早你们共同向学院辅导员和学校保卫处报备，并拨打了 12339 反映该可疑境外账号。你救了室友，更守住了北航的最后一道防线！",
+              law:
+                "<strong>12339</strong> 是全国统一的国家安全机关举报受理电话（也可通过 <strong>www.12339.gov.cn</strong> 或“国家安全部”微信公众号举报）。发现身边人员被拉拢策反或套取科研信息，及时制止并向 12339 或学校保卫部门报告，是对个人和国家最好的保护。"
+            }
+          ],
+          codexTitle: "守望相助：牢记 12339 举报与应急渠道",
+          codexSummary:
+            "国家安全并非孤军奋战。当同学遭遇“海外高薪内推/访学邀请”要求打包校内讲座资料、课程体系或导师名单时，及时拉一把并留证上报 12339，既挽救同学也筑牢防线。",
+          codexLaw: "《国家安全法》第77条；全国国家安全机关举报电话 12339 / 12339.gov.cn。"
+        }
+      ];
+
+      const state = {
+        playerName: "北航2026级新生",
+        currentIndex: 0,
+        rawScore: 0,
+        results: [],
+        unlockedIds: new Set(),
+        studyMode: false,
+        answeredCurrent: false,
+        lastScreenBeforeCodex: "cover"
+      };
+
+      const screens = {
+        cover: document.getElementById("screen-cover"),
+        game: document.getElementById("screen-game"),
+        ending: document.getElementById("screen-ending"),
+        codex: document.getElementById("screen-codex")
+      };
+
+      const elPlayerNameInput = document.getElementById("playerNameInput");
+      const elCodexCountBadge = document.getElementById("codexCountBadge");
+
+      const elHudTime = document.getElementById("hudTime");
+      const elHudDomain = document.getElementById("hudDomain");
+      const elHudStep = document.getElementById("hudStep");
+      const elHudScore = document.getElementById("hudScore");
+      const elHudProgress = document.getElementById("hudProgress");
+
+      const elSceneIcon = document.getElementById("sceneIcon");
+      const elSceneLocation = document.getElementById("sceneLocation");
+      const elSceneTitle = document.getElementById("sceneTitle");
+      const elSceneStory = document.getElementById("sceneStory");
+      const elOptionsList = document.getElementById("optionsList");
+
+      const elFeedbackPanel = document.getElementById("feedbackPanel");
+      const elFbBadge = document.getElementById("fbBadge");
+      const elFbDelta = document.getElementById("fbDelta");
+      const elFbConsequence = document.getElementById("fbConsequence");
+      const elFbLaw = document.getElementById("fbLaw");
+      const elFbUnlockHint = document.getElementById("fbUnlockHint");
+      const elBtnNextLevel = document.getElementById("btnNextLevel");
+
+      const elEndingRankTag = document.getElementById("endingRankTag");
+      const elEndingPersona = document.getElementById("endingPersona");
+      const elEndingScore = document.getElementById("endingScore");
+      const elEndingDefendedCount = document.getElementById("endingDefendedCount");
+      const elEndingSummary = document.getElementById("endingSummary");
+      const elEndingMatrix = document.getElementById("endingMatrix");
+      const elScoreCanvas = document.getElementById("scoreCanvas");
+      const elPosterImg = document.getElementById("posterImg");
+
+      const elCodexGrid = document.getElementById("codexGrid");
+      const elBtnToggleStudyMode = document.getElementById("btnToggleStudyMode");
+
+      function showScreen(name) {
+        Object.keys(screens).forEach((k) => {
+          screens[k].classList.toggle("active", k === name);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateCodexBadge() {
+        elCodexCountBadge.textContent = String(state.unlockedIds.size);
+      }
+
+      function getNormalizedScore(raw) {
+        return Math.round((raw / (SCENARIOS.length * 20)) * 100);
+      }
+
+      function startGame() {
+        const inputName = elPlayerNameInput.value.trim();
+        state.playerName = inputName || "北航2026级新生";
+        state.currentIndex = 0;
+        state.rawScore = 0;
+        state.results = [];
+        state.answeredCurrent = false;
+        renderLevel();
+        showScreen("game");
+      }
+
+      function renderLights() {
+        document.getElementById("lights").innerHTML = SCENARIOS.map((_, i) => `<i class="${state.results[i] ? state.results[i].level : ""}"></i>`).join("");
+      }
+
+      function renderLevel() {
+        renderLights();
+        const sc = SCENARIOS[state.currentIndex];
+        state.answeredCurrent = false;
+        screens.game.dataset.t = state.currentIndex;
+
+        elHudTime.textContent = "" + sc.time;
+        elHudDomain.textContent = "" + sc.domain;
+        elHudStep.textContent = String(state.currentIndex + 1);
+        elHudScore.textContent = String(getNormalizedScore(state.rawScore));
+        elHudProgress.style.width = ((state.currentIndex) / SCENARIOS.length) * 100 + "%";
+
+        
+        elSceneLocation.textContent = sc.location;
+        elSceneTitle.textContent = sc.title;
+        elSceneStory.innerHTML = sc.story;
+
+        elFeedbackPanel.className = "feedback-panel";
+        elOptionsList.innerHTML = "";
+
+        const letters = ["A", "B", "C", "D"];
+        const order = sc.options.map((_, i) => i).sort(() => Math.random() - 0.5);
+        order.forEach((idx, pos) => {
+          const opt = sc.options[idx];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.i = idx;
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <span class="option-letter">${letters[pos]}</span>
+            <span class="option-text">${opt.label}</span>
+          `;
+          btn.addEventListener("click", () => handleSelectOption(idx));
+          elOptionsList.appendChild(btn);
+        });
+      }
+
+      function handleSelectOption(optionIdx) {
+        if (state.answeredCurrent) return;
+        state.answeredCurrent = true;
+
+        const sc = SCENARIOS[state.currentIndex];
+        const opt = sc.options[optionIdx];
+
+        state.rawScore += opt.points;
+        state.results.push({
+          scenarioId: sc.id,
+          level: opt.level,
+          points: opt.points,
+          optionIndex: optionIdx
+        });
+        state.unlockedIds.add(sc.id);
+        updateCodexBadge();
+        renderLights();
+        if (navigator.vibrate && opt.level !== "safe") navigator.vibrate(opt.level === "danger" ? [90, 50, 90] : 60);
+
+        elHudScore.textContent = String(getNormalizedScore(state.rawScore));
+        elHudProgress.style.width = ((state.currentIndex + 1) / SCENARIOS.length) * 100 + "%";
+
+        const buttons = elOptionsList.querySelectorAll(".option-btn");
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          if (Number(btn.dataset.i) === optionIdx) {
+            btn.classList.add("selected-" + opt.level);
+          }
+        });
+
+        const badgeMap = {
+          safe: "防线稳固 · 精准避坑",
+          warn: "擦边预警 · 灰色隐患",
+          danger: "防线失守 · 踩中雷区"
+        };
+        const deltaMap = {
+          safe: "守住本道防线（满分）",
+          warn: "灰色折中（防线受损，仅获一半防护分）",
+          danger: "防线被突破（+0 分）"
+        };
+
+        elFeedbackPanel.className = "feedback-panel show " + opt.level;
+        elFbBadge.textContent = badgeMap[opt.level];
+        elFbDelta.textContent = deltaMap[opt.level];
+        elFbConsequence.innerHTML = opt.consequence;
+        elFbLaw.innerHTML = opt.law;
+        elFbUnlockHint.textContent = `已收录图鉴：${sc.codexTitle}`;
+        elBtnNextLevel.textContent =
+          state.currentIndex === SCENARIOS.length - 1 ? "生成我的安全画像" : "进入下一时段";
+      }
+
+      function nextLevel() {
+        if (state.currentIndex < SCENARIOS.length - 1) {
+          state.currentIndex += 1;
+          renderLevel();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          renderEnding();
+          showScreen("ending");
+        }
+      }
+
+      function getPersonaInfo(score, defendedCount) {
+        if (score >= 90 && defendedCount >= 5) {
+          return {
+            tag: "评级 S · 空天隐身护盾",
+            title: "空天守望者 · 王牌卫士",
+            summary:
+              "你像新一代战机隐身涂层般滴水不漏！不仅守住了涉军、涉密、AI科研与反谣言红线，更识破了“只发公开资料”“删水印喂AI”等高隐蔽性灰色陷阱，真正做到了空天报国与居安思危同行。"
+          };
+        }
+        if (score >= 72) {
+          return {
+            tag: "评级 A · 云端巡航警戒",
+            title: "云端巡航者 · 警觉新锐",
+            summary:
+              "你的国家安全大局观很在线，大多数校园诱惑都能果断拒绝！但在个别披着“学术/折中/吃瓜”外衣的灰色选项前还存在轻微动摇，补齐细节防线即可晋升王牌。"
+          };
+        }
+        if (score >= 50) {
+          return {
+            tag: "评级 B · 亚音速巡检中",
+            title: "见习领航员 · 护盾待加固",
+            summary:
+              "你具备基本的底线意识，但面对“先收定金只发公开稿”“站在马路边只拍外景”“内部背景段喂给AI”等灰色话术时容易心软或图省事。建议点开下方知识图鉴逐条复盘！"
+          };
+        }
+        return {
+          tag: "评级 C · 防线红色告警",
+          title: "迫降预警员 · 急需安全重装",
+          summary:
+            "险象环生的一天！在校园数据采集、公网 AI 工具、高薪外业拍照和不明约稿前频频中招。好在这是模拟演练——现在通读一遍《北航安全知识图鉴》，一切都还来得及！"
+        };
+      }
+
+      function renderEnding() {
+        const finalScore = getNormalizedScore(state.rawScore);
+        const defendedCount = state.results.filter((r) => r.level === "safe").length;
+        const persona = getPersonaInfo(finalScore, defendedCount);
+
+        elEndingRankTag.textContent = persona.tag;
+        elEndingPersona.textContent = persona.title;
+        document.querySelector(".result-hero").style.setProperty("--h", Math.round(finalScore * 1.35));
+        const pin = document.getElementById("meterPin");
+        pin.style.left = "0";
+        const t0 = performance.now();
+        const tick = (t) => {
+          const p = Math.max(0, Math.min((t - t0) / 1200, 1));
+          elEndingScore.textContent = String(Math.round(finalScore * p));
+          if (p < 1) requestAnimationFrame(tick);
+          else pin.style.left = finalScore + "%";
+        };
+        requestAnimationFrame(tick);
+        elEndingDefendedCount.textContent = String(defendedCount);
+        elEndingSummary.textContent = persona.summary;
+
+        elEndingMatrix.innerHTML = "";
+        const statusTextMap = {
+          safe: "守住防线",
+          warn: "灰色预警",
+          danger: "防线失守"
+        };
+
+        SCENARIOS.forEach((sc, idx) => {
+          const res = state.results[idx] || { level: "danger" };
+          const item = document.createElement("div");
+          item.className = "matrix-item";
+          item.innerHTML = `
+            <div>
+              <div class="matrix-name">${sc.shortDomain}</div>
+              <div class="matrix-sub">${sc.time}</div>
+            </div>
+            <span class="status-chip status-${res.level}">${statusTextMap[res.level]}</span>
+          `;
+          elEndingMatrix.appendChild(item);
+        });
+
+        drawScoreCardCanvas(finalScore, defendedCount, persona);
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+        const chars = text.split("");
+        let line = "";
+        let curY = y;
+        for (let i = 0; i < chars.length; i++) {
+          const testLine = line + chars[i];
+          if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+            ctx.fillText(line, x, curY);
+            line = chars[i];
+            curY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, curY);
+        }
+        return curY + lineHeight;
+      }
+
+      function drawScoreCardCanvas(finalScore, defendedCount, persona) {
+        const c = elScoreCanvas, x = c.getContext("2d"), W = c.width;
+        const F = (n, b) => (x.font = `${b ? "bold " : ""}${n}px "Noto Serif SC","Songti SC","STZhongsong",serif`);
+        const T = (t, a, b, col, al) => { x.fillStyle = col; x.textAlign = al || "left"; x.fillText(t, a, b); };
+        x.fillStyle = "#f7f7f5"; x.fillRect(0, 0, W, c.height);
+        const h = Math.round(finalScore * 1.35);
+        const g = x.createLinearGradient(0, 0, W, 430);
+        g.addColorStop(0, `hsl(${h},70%,19%)`);
+        g.addColorStop(1, `hsl(${h},68%,38%)`);
+        x.fillStyle = g; x.fillRect(0, 0, W, 430);
+        F(26); T("北航新生的一天", 60, 80, "#fff");
+        F(160, true); T(String(finalScore), 56, 270, "#fff");
+        F(40, true); T(persona.title, 60, 345, "#fff");
+        F(24); T(`${state.playerName}，守住 ${defendedCount} / 6 道防线`, 60, 395, "#fff");
+        const M = { safe: ["守住","#2c6e4f"], warn: ["擦边","#96600a"], danger: ["失守","#a93a2c"] };
+        SCENARIOS.forEach((sc, i) => {
+          const y = 505 + i * 82, m = M[(state.results[i] || { level: "danger" }).level];
+          F(24); T(sc.time.split(" ")[0], 60, y, "#566176");
+          F(28, true); T(sc.shortDomain, 180, y, "#17233a");
+          T(m[0], W - 60, y, m[1], "right");
+          x.fillStyle = "#dde1e8"; x.fillRect(60, y + 30, W - 120, 1);
+        });
+        const d = new Date();
+        F(22); T("发现危害国家安全的线索，请拨打 12339", 60, 1040, "#17233a");
+        F(18); T(`国家安全教育课程作品　${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`, 60, 1085, "#566176");
+        x.textAlign = "left";
+        elPosterImg.src = c.toDataURL("image/png");
+      }
+
+      function downloadPoster() {
+        const dataUrl = elScoreCanvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = `北航安全防线成绩卡_${state.playerName}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      function renderCodex() {
+        elCodexGrid.innerHTML = "";
+        elBtnToggleStudyMode.textContent = state.studyMode ? "仅看已通关解锁" : "展开全部图鉴";
+
+        SCENARIOS.forEach((sc, index) => {
+          const unlocked = state.unlockedIds.has(sc.id) || state.studyMode;
+          const card = document.createElement("div");
+          card.className = "codex-card" + (unlocked ? "" : " locked");
+
+          if (unlocked) {
+            const res = state.results.find((r) => r.scenarioId === sc.id);
+            let badgeHtml = `<span class="status-chip" style="background:#dbeafe;color:#1e40af;">研习已展开</span>`;
+            if (res) {
+              const map = {
+                safe: `<span class="status-chip status-safe">已通关 · 守住</span>`,
+                warn: `<span class="status-chip status-warn">已体验 · 擦边</span>`,
+                danger: `<span class="status-chip status-danger">已体验 · 失守</span>`
+              };
+              badgeHtml = map[res.level];
+            }
+            card.innerHTML = `
+              <div class="codex-top">
+                <div class="codex-title">${sc.codexTitle}</div>
+                ${badgeHtml}
+              </div>
+              <div style="font-size:12px;color:#0051a2;font-weight:700;margin-bottom:6px;">
+                ${sc.time} ｜ ${sc.domain}
+              </div>
+              <p class="codex-body">${sc.codexSummary}</p>
+              <div class="codex-law-tag">核心依据：${sc.codexLaw}</div>
+            `;
+          } else {
+            card.innerHTML = `
+              <div class="codex-top">
+                <div class="codex-title" style="color:#64748b;">${sc.domain}（未解锁）</div>
+                <span class="status-chip" style="background:#e2e8f0;color:#475569;">${sc.time}</span>
+              </div>
+              <p class="codex-body" style="color:#64748b;">
+                完成第 ${index + 1} 关情景挑战后自动点亮完整避坑指南，或点击右上角“展开全部图鉴”直接研习。
+              </p>
+            `;
+          }
+          elCodexGrid.appendChild(card);
+        });
+      }
+
+      function openCodex(fromScreen) {
+        state.lastScreenBeforeCodex = fromScreen;
+        renderCodex();
+        showScreen("codex");
+      }
+
+      document.getElementById("btnStartGame").addEventListener("click", startGame);
+      document.getElementById("btnCoverCodex").addEventListener("click", () => openCodex("cover"));
+      document.getElementById("btnNavHome").addEventListener("click", () => showScreen("cover"));
+      document.getElementById("btnNavCodex").addEventListener("click", () => {
+        const currentActive = Object.keys(screens).find((k) => screens[k].classList.contains("active")) || "cover";
+        if (currentActive !== "codex") {
+          openCodex(currentActive);
+        }
+      });
+
+      elBtnNextLevel.addEventListener("click", nextLevel);
+      document.getElementById("btnDownloadPoster").addEventListener("click", downloadPoster);
+      document.getElementById("btnEndingCodex").addEventListener("click", () => openCodex("ending"));
+      document.getElementById("btnReplay").addEventListener("click", () => showScreen("cover"));
+
+      document.getElementById("btnToggleStudyMode").addEventListener("click", () => {
+        state.studyMode = !state.studyMode;
+        renderCodex();
+      });
+
+      document.getElementById("btnCodexBack").addEventListener("click", () => {
+        showScreen(state.lastScreenBeforeCodex || "cover");
+      });
+
+      updateCodexBadge();
+    })();
+  </script>
+</body>
+</html>
