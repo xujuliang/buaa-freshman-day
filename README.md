@@ -4,9 +4,9 @@
 
 ## 在线体验
 
-部署在 GitHub Pages 上后，直接打开：
+直接打开：**https://xujuliang.github.io/buaa-freshman-day/**
 
-`https://<你的用户名>.github.io/buaa-freshman-day/`
+手机扫码或分享同一地址即可，无需安装任何东西。
 
 ## 内容特色
 
@@ -21,6 +21,8 @@
 单文件、零依赖，下载 `index.html` 后用浏览器直接打开即可离线使用，也可部署到任意静态托管（GitHub Pages、Vercel、Netlify、校园服务器等）。
 
 ## 部署到 GitHub Pages
+
+本仓库已开启 Pages（`main` 分支、根目录），推送到 `main` 后会自动重新发布。若要在自己的账号下复刻：
 
 1. 新建仓库（如 `buaa-freshman-day`），将本目录推送到 `main` 分支。
 2. 仓库 **Settings → Pages**，Source 选择 `Deploy from a branch`，分支选 `main`、目录选 `/ (root)`。
